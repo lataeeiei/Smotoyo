@@ -1,0 +1,157 @@
+.ingredients-section {
+  background: #FFFFFF;
+  padding: 96px 24px;
+  border-top: 1px solid rgba(26, 26, 26, 0.08);
+}
+
+.ingredients-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ingredients-stage {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ingredients-center-cup {
+  position: relative;
+  z-index: 2;
+}
+
+.ingredients-center-cup img { 
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.callout {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+  transition: transform 0.25s ease;
+  transform-origin: center;
+}
+
+.callout-card {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.callout-card::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.75) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+.callout:hover {
+  z-index: 4;
+  transform: scale(1.06);
+}
+
+.callout:hover .callout-card {
+  border-color: var(--callout-glow);
+  box-shadow: 0 8px 26px var(--callout-glow);
+}
+
+.callout:hover .callout-card::after {
+  opacity: 1;
+  transform: translateX(120%);
+  transition: transform 0.7s ease, opacity 0.15s ease;
+}
+
+.callout--top-left {
+  top: 46px;
+  left: 6%;
+}
+
+.callout--bottom-left {
+  bottom: 54px;
+  left: 6%;
+}
+
+.callout--top-right {
+  top: 46px;
+  right: 6%;
+}
+
+.callout--bottom-right {
+  bottom: 54px;
+  right: 6%;
+}
+
+.callout-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: #FAF8F3;
+  border: 1px solid rgba(26, 26, 26, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.callout-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: -0.01em;
+}
+
+.callout-sub {
+  font-size: 0.78rem;
+  color: #6B6B6B;
+  margin-top: 2px;
+}
+
+.callout-line {
+  width: 110px;
+  height: 64px;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .ingredients-section {
+    padding: 64px 20px;
+  }
+
+  .ingredients-stage {
+    flex-direction: column;
+    gap: 16px;
+    min-height: auto;
+  }
+
+  .ingredients-center-cup {
+    order: -1;
+    margin-bottom: 12px;
+  }
+
+  .callout {
+    position: static;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .callout-card {
+    width: 100%;
+    text-align: center;
+  }
+
+  .callout-line {
+    display: none;
+  }
+}

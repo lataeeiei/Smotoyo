@@ -1,0 +1,62 @@
+.fruit-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* background: #EA4325; */
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 8px 18px rgba(234, 67, 37, 0.22);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor: default;
+}
+
+button.fruit-frame {
+  cursor: pointer;
+}
+
+button.fruit-frame:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(234, 67, 37, 0.32);
+}
+
+.fruit-frame.is-active {
+  border-color: #1A1A1A;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.fruit-frame--md {
+  width: 96px;
+  height: 96px;
+}
+
+.fruit-frame--sm {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  padding: 7px;
+}
+
+.fruit-sticker-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72%;
+  height: 72%;
+  background: #F4F0E1;
+  border-radius: 12px;
+  transform: rotate(0deg);
+  box-shadow: 0 6px 14px rgba(40, 20, 10, 0.22);
+  transition: transform 0.25s ease;
+}
+
+button.fruit-frame:hover .fruit-sticker-card {
+  transform: rotate(-3deg) scale(1.06);
+}
+
+.fruit-sticker-svg {
+  width: 78%;
+  height: 78%;
+  display: block;
+}
